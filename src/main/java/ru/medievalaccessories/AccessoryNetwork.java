@@ -27,20 +27,22 @@ public final class AccessoryNetwork {
             .encoder((msg, buf) -> buf.writeUtf(msg.key))
             .decoder(buf -> new SetAccessoryC2S(buf.readUtf(32)))
             .consumerMainThread((msg, ctx) -> {
-                ServerPlayer player = ctx.getSender();
+                NetworkEvent.Context context = ctx.get();
+                ServerPlayer player = context.getSender();
                 if (player != null && isValid(msg.key)) {
                     player.getPersistentData().putString("medievalaccessories:selected", msg.key);
                     CHANNEL.send(PacketDistributor.ALL.noArg(), new AccessoryStateS2C(player.getUUID(), msg.key));
                 }
-                ctx.setPacketHandled(true);
+                context.setPacketHandled(true);
             }).add();
 
         CHANNEL.messageBuilder(AccessoryStateS2C.class, packetId++, net.minecraftforge.network.NetworkDirection.PLAY_TO_CLIENT)
             .encoder((msg, buf) -> { buf.writeUUID(msg.playerId); buf.writeUtf(msg.key); })
             .decoder(buf -> new AccessoryStateS2C(buf.readUUID(), buf.readUtf(32)))
             .consumerMainThread((msg, ctx) -> {
+                NetworkEvent.Context context = ctx.get();
                 ru.medievalaccessories.client.ClientAccessoryData.set(msg.playerId, msg.key);
-                ctx.setPacketHandled(true);
+                context.setPacketHandled(true);
             }).add();
     }
 
