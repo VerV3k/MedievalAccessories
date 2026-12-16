@@ -4,8 +4,10 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.model.geom.PartPose;
 
 public final class AccessoryModels {
+    private static int uvPart;
     private AccessoryModels() {}
     public static ModelPart bake(String key) {
+        uvPart = 0;
         MeshDefinition mesh=new MeshDefinition();
         PartDefinition r=mesh.getRoot();
         switch(key) {
@@ -18,10 +20,13 @@ public final class AccessoryModels {
             case "headband" -> headband(r);
             case "deer_antlers" -> antlers(r);
         }
-        return LayerDefinition.create(mesh,64,64).bakeRoot();
+        return LayerDefinition.create(mesh,256,256).bakeRoot();
     }
     private static void box(PartDefinition p,String n,float x,float y,float z,float w,float h,float d,float rx,float ry,float rz) {
-        p.addOrReplaceChild(n,CubeListBuilder.create().texOffs(0,0).addBox(x,y,z,w,h,d),PartPose.offsetAndRotation(0,0,0,rx,ry,rz));
+        int part = uvPart++;
+        int u = (part % 4) * 64;
+        int v = (part / 4) * 64;
+        p.addOrReplaceChild(n,CubeListBuilder.create().texOffs(u,v).addBox(x,y,z,w,h,d),PartPose.offsetAndRotation(0,0,0,rx,ry,rz));
     }
     private static void elfEars(PartDefinition r) {
         box(r,"lb",-7,-6,-1,4,2,2,0,0,-0.18F); box(r,"lt",-10,-7,-.5F,4,1,1,0,0,-.38F);
