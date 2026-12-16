@@ -15,3 +15,6 @@ MEDIEVAL HEAD ACCESSORIES — Forge 1.20.1
 GitHub Actions workflow: Build Minecraft mod.
 Нужны Minecraft 1.20.1 и Forge 47.x.
 Это исходный проект, не готовый JAR. Сборку нужно запустить на GitHub Actions.
+
+
+Исправление упаковки: добавлен pack.mcmeta для Minecraft 1.20.1 (pack_format 15), чтобы Forge мог прочитать сведения о ресурсах мода.
