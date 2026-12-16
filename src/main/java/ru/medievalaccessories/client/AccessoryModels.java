@@ -22,19 +22,31 @@ public final class AccessoryModels {
         }
         return LayerDefinition.create(mesh,256,256).bakeRoot();
     }
+    // Each cube rotates around its own center, not around the center of the player's head.
+    // The supplied x/y/z values remain the cube's minimum corner in head-local coordinates.
     private static void box(PartDefinition p,String n,float x,float y,float z,float w,float h,float d,float rx,float ry,float rz) {
         int part = uvPart++;
         int u = (part % 4) * 64;
         int v = (part / 4) * 64;
-        p.addOrReplaceChild(n,CubeListBuilder.create().texOffs(u,v).addBox(x,y,z,w,h,d),PartPose.offsetAndRotation(0,0,0,rx,ry,rz));
+        float cx = x + w / 2.0F;
+        float cy = y + h / 2.0F;
+        float cz = z + d / 2.0F;
+        p.addOrReplaceChild(n,
+            CubeListBuilder.create().texOffs(u,v).addBox(-w/2.0F,-h/2.0F,-d/2.0F,w,h,d),
+            PartPose.offsetAndRotation(cx,cy,cz,rx,ry,rz));
     }
     private static void elfEars(PartDefinition r) {
         box(r,"lb",-7,-6,-1,4,2,2,0,0,-0.18F); box(r,"lt",-10,-7,-.5F,4,1,1,0,0,-.38F);
         box(r,"rb",3,-6,-1,4,2,2,0,0,.18F); box(r,"rt",6,-7,-.5F,4,1,1,0,0,.38F);
     }
     private static void demonHorns(PartDefinition r) {
-        box(r,"l1",-4,-9,-1,2,3,2,-.25F,0,-.35F); box(r,"l2",-6,-12,-1,2,3,2,-.45F,0,-.55F); box(r,"l3",-7,-14,-.5F,1,3,1,-.5F,0,-.6F);
-        box(r,"r1",2,-9,-1,2,3,2,-.25F,0,.35F); box(r,"r2",4,-12,-1,2,3,2,-.45F,0,.55F); box(r,"r3",6,-14,-.5F,1,3,1,-.5F,0,.6F);
+        // Slight overlaps between segments prevent visible gaps after rotation.
+        box(r,"l1",-4,-9,-1,3,4,2,-.18F,0,-.28F);
+        box(r,"l2",-6,-12,-1,3,4,2,-.28F,0,-.42F);
+        box(r,"l3",-7,-15,-.5F,2,4,1,-.35F,0,-.52F);
+        box(r,"r1",1,-9,-1,3,4,2,-.18F,0,.28F);
+        box(r,"r2",3,-12,-1,3,4,2,-.28F,0,.42F);
+        box(r,"r3",5,-15,-.5F,2,4,1,-.35F,0,.52F);
     }
     private static void crown(PartDefinition r) {
         box(r,"band",-4,-9,-4,8,2,8,0,0,0); box(r,"front",-1,-12,-4,2,3,2,0,0,0);
@@ -45,8 +57,18 @@ public final class AccessoryModels {
         box(r,"right",3,-8,-3,1,1,6,0,0,0); box(r,"gem",-1,-10,-4,2,2,1,0,0,0);
     }
     private static void laurel(PartDefinition r) {
-        box(r,"stem",-4,-8,-4,8,1,1,0,0,0); box(r,"la",-5,-9,-3,2,1,2,0,0,-.5F);
-        box(r,"lb",-4,-10,-2,2,1,2,0,0,-.5F); box(r,"ra",3,-9,-3,2,1,2,0,0,.5F); box(r,"rb",2,-10,-2,2,1,2,0,0,.5F);
+        // A connected wreath band around the forehead and temples.
+        box(r,"front",-4,-8,-4,8,1,2,0,0,0);
+        box(r,"left",-5,-8,-3,2,1,6,0,0,0);
+        box(r,"right",3,-8,-3,2,1,6,0,0,0);
+        box(r,"back",-4,-8,2,8,1,2,0,0,0);
+        // Leaves overlap their stems slightly so no detached-looking gaps appear.
+        box(r,"leaf_l1",-5,-9,-3,3,1,2,0,0,-.35F);
+        box(r,"leaf_l2",-4,-10,-1,3,1,2,0,0,-.45F);
+        box(r,"leaf_l3",-3,-9,1,3,1,2,0,0,-.25F);
+        box(r,"leaf_r1",2,-9,-3,3,1,2,0,0,.35F);
+        box(r,"leaf_r2",1,-10,-1,3,1,2,0,0,.45F);
+        box(r,"leaf_r3",0,-9,1,3,1,2,0,0,.25F);
     }
     private static void wizardHat(PartDefinition r) {
         box(r,"brim",-6,-9,-6,12,1,12,0,0,0); box(r,"lower",-4,-12,-4,8,3,8,0,0,0);
@@ -57,9 +79,14 @@ public final class AccessoryModels {
         box(r,"right",3,-8,-3,1,2,6,0,0,0); box(r,"knot",-1,-7,-5,2,2,1,0,0,0);
     }
     private static void antlers(PartDefinition r) {
-        box(r,"lb",-4,-9,-1,2,3,2,-.25F,0,-.2F); box(r,"lm",-6,-12,-1,2,4,2,-.35F,0,-.4F);
-        box(r,"lt",-8,-13,-1,2,3,2,-.2F,0,-.5F); box(r,"li",-3,-13,-1,2,3,2,.2F,0,-.2F);
-        box(r,"rb",2,-9,-1,2,3,2,-.25F,0,.2F); box(r,"rm",4,-12,-1,2,4,2,-.35F,0,.4F);
-        box(r,"rt",6,-13,-1,2,3,2,-.2F,0,.5F); box(r,"ri",1,-13,-1,2,3,2,.2F,0,.2F);
+        // Main stems and tines overlap at every junction.
+        box(r,"lb",-4,-10,-1,3,4,2,-.18F,0,-.20F);
+        box(r,"lm",-6,-13,-1,3,4,2,-.28F,0,-.38F);
+        box(r,"lt",-8,-15,-1,3,4,2,-.18F,0,-.48F);
+        box(r,"li",-3,-14,-1,3,4,2,.18F,0,-.18F);
+        box(r,"rb",1,-10,-1,3,4,2,-.18F,0,.20F);
+        box(r,"rm",3,-13,-1,3,4,2,-.28F,0,.38F);
+        box(r,"rt",5,-15,-1,3,4,2,-.18F,0,.48F);
+        box(r,"ri",0,-14,-1,3,4,2,.18F,0,.18F);
     }
 }
