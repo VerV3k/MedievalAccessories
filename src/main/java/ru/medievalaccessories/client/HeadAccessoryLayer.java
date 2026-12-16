@@ -9,9 +9,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import ru.medievalaccessories.MedievalAccessories;
 
@@ -28,11 +25,12 @@ public class HeadAccessoryLayer extends RenderLayer<AbstractClientPlayer, Player
     public void render(PoseStack poseStack, MultiBufferSource buffers, int packedLight,
                        AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        ItemStack helmet=player.getItemBySlot(EquipmentSlot.HEAD);
-        if (helmet.isEmpty() || !(helmet.getItem() instanceof ArmorItem armor) ||
-            armor.getEquipmentSlot()!=EquipmentSlot.HEAD) return;
-        int index=accessoryIndex(helmet.getHoverName().getString().trim());
-        if (index<0) return;
+        String selected = ClientAccessoryData.get(player.getUUID());
+        int index = -1;
+        for (int i = 0; i < KEYS.length; i++) {
+            if (KEYS[i].equals(selected)) { index = i; break; }
+        }
+        if (index < 0) return;
 
         poseStack.pushPose();
         this.getParentModel().getHead().translateAndRotate(poseStack);
@@ -41,17 +39,4 @@ public class HeadAccessoryLayer extends RenderLayer<AbstractClientPlayer, Player
         poseStack.popPose();
     }
 
-    private static int accessoryIndex(String name) {
-        return switch(name.toLowerCase(java.util.Locale.ROOT)) {
-            case "elf ears" -> 0;
-            case "demon horns" -> 1;
-            case "crown" -> 2;
-            case "royal circlet" -> 3;
-            case "laurel wreath" -> 4;
-            case "wizard hat" -> 5;
-            case "headband" -> 6;
-            case "deer antlers" -> 7;
-            default -> -1;
-        };
-    }
 }

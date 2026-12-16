@@ -3,7 +3,7 @@ name: Build Minecraft mod
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
 
 permissions:
   contents: read

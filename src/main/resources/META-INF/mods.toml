@@ -5,7 +5,7 @@ license="MIT"
 modId="medievalaccessories"
 version="1.0.0"
 displayName="Medieval Head Accessories"
-description="Eight 3D head accessories activated by renaming a worn helmet."
+description="Choose and wear one of eight 3D head accessories from an in-game menu opened with H."
 [[dependencies.medievalaccessories]]
 modId="forge"
 mandatory=true
