@@ -1,6 +1,7 @@
 package ru.medievalaccessories.client;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.model.geom.PartPose;
 
 public final class AccessoryModels {
     private AccessoryModels() {}
