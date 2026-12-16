@@ -36,6 +36,12 @@ public class AccessoryMenuScreen extends Screen {
         }).bounds(this.width / 2 - 155, startY + 4 * 28 + 5, 310, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Закрыть"), b -> onClose())
             .bounds(this.width / 2 - 60, startY + 4 * 28 + 32, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Выше"), b -> AccessoryClientConfig.adjustHeight(-1.0D))
+            .bounds(this.width / 2 - 112, startY + 4 * 28 + 72, 70, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Ниже"), b -> AccessoryClientConfig.adjustHeight(1.0D))
+            .bounds(this.width / 2 + 42, startY + 4 * 28 + 72, 70, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Сброс"), b -> AccessoryClientConfig.resetHeight())
+            .bounds(this.width / 2 - 35, startY + 4 * 28 + 72, 70, 20).build());
     }
 
     @Override
@@ -43,6 +49,9 @@ public class AccessoryMenuScreen extends Screen {
         renderBackground(graphics);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, this.height / 2 - 91, 0xFFFFFF);
         graphics.drawCenteredString(this.font, "Выбери украшение для своего персонажа", this.width / 2, this.height / 2 - 78, 0xCFCFCF);
+        graphics.drawCenteredString(this.font,
+            "Высота: " + String.format(java.util.Locale.ROOT, "%.0f", AccessoryClientConfig.getHeightOffset()) + " px",
+            this.width / 2, this.height / 2 + 111, 0xFFFFFF);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 

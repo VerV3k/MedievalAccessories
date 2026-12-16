@@ -34,6 +34,8 @@ public class HeadAccessoryLayer extends RenderLayer<AbstractClientPlayer, Player
 
         poseStack.pushPose();
         this.getParentModel().getHead().translateAndRotate(poseStack);
+        // Config value is expressed in model pixels; PoseStack uses block units.
+        poseStack.translate(0.0D, AccessoryClientConfig.getHeightOffset() / 16.0D, 0.0D);
         ResourceLocation texture=new ResourceLocation(MedievalAccessories.MOD_ID,"textures/entity/"+KEYS[index]+".png");
         models[index].render(poseStack,buffers.getBuffer(RenderType.entityCutoutNoCull(texture)),packedLight,OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
