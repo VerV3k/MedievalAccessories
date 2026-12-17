@@ -35,10 +35,21 @@ public final class AccessoryModels {
             CubeListBuilder.create().texOffs(u,v).addBox(-w/2.0F,-h/2.0F,-d/2.0F,w,h,d),
             PartPose.offsetAndRotation(cx,cy,cz,rx,ry,rz));
     }
-    private static void elfEars(PartDefinition r) {
-        box(r,"lb",-7,-6,-1,4,2,2,0,0,-0.18F); box(r,"lt",-10,-7,-.5F,4,1,1,0,0,-.38F);
-        box(r,"rb",3,-6,-1,4,2,2,0,0,.18F); box(r,"rt",6,-7,-.5F,4,1,1,0,0,.38F);
-    }
+    private static void elfEarBox(PartDefinition p,String n,float x,float y,float z,
+                              float w,float h,float d,float rz) {
+    int part = uvPart++;
+    int u = (part % 4) * 64;
+    int v = (part / 4) * 64;
+    p.addOrReplaceChild(n,
+        CubeListBuilder.create().texOffs(u,v).addBox(x,y,z,w,h,d),
+        PartPose.offsetAndRotation(0,0,0,0,0,rz));
+}
+private static void elfEars(PartDefinition r) {
+    elfEarBox(r,"lb",-7,-6,-1,4,2,2,-0.18F);
+    elfEarBox(r,"lt",-10,-7,-.5F,4,1,1,-0.38F);
+    elfEarBox(r,"rb",3,-6,-1,4,2,2,.18F);
+    elfEarBox(r,"rt",6,-7,-.5F,4,1,1,.38F);
+}
     private static void demonHorns(PartDefinition r) {
         // Slight overlaps between segments prevent visible gaps after rotation.
         box(r,"l1",-4,-9,-1,3,4,2,-.18F,0,-.28F);
